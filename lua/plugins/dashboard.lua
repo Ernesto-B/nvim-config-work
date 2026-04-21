@@ -34,19 +34,23 @@ return {
                     -- Open the current project's remote in the system default browser.
                     -- Uses the git origin URL, so it works for any host (GitHub, GitLab, internal Gerrit, etc).
                     { icon = " ", key = "O", desc = "Open Repo in Browser", action = function()
-                        local git_root = vim.fn.systemlist("git rev-parse --show-toplevel")[1]
-                        if vim.v.shell_error ~= 0 or git_root == "" then
+                        local git_root = vim.fn.systemlist({ "git", "rev-parse", "--show-toplevel" })[1]
+                        if vim.v.shell_error ~= 0 or not git_root or git_root == "" then
                             vim.notify("Not in a git repo", vim.log.levels.ERROR)
                             return
                         end
-                        local origin = vim.fn.systemlist("git -C " .. vim.fn.fnameescape(git_root) .. " config --get remote.origin.url")[1]
-                        if origin == "" then
+                        local origin = vim.fn.systemlist({ "git", "-C", git_root, "config", "--get", "remote.origin.url" })[1]
+                        if not origin or origin == "" then
                             vim.notify("No remote.origin.url found", vim.log.levels.ERROR)
                             return
                         end
                         local url = origin
                             :gsub("^git@([^:]+):", "https://%1/")
                             :gsub("%.git$", "")
+                        if not url:match("^https://") then
+                            vim.notify("Refusing to open non-https URL: " .. url, vim.log.levels.ERROR)
+                            return
+                        end
                         vim.fn.jobstart({ "open", url }, { detach = true })
                     end },
 

@@ -8,7 +8,6 @@
   - [incline](https://github.com/b0o/incline.nvim) — floating buffer name per window
   - [smear-cursor](https://github.com/sphamba/smear-cursor.nvim) — animated cursor motion
   - [conform.nvim](https://github.com/stevearc/conform.nvim) — formatter runner (format-on-save + manual)
-  - [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) — live markdown preview in browser
 
 ## Usage Tips:
 - `<Tab>` Accept completion suggestion
@@ -77,7 +76,6 @@
 - `<leader>ca` LSP: code actions (imports, fixes, refactors)
 - `<leader>cf` Format buffer or visual selection (conform.nvim, LSP fallback)
 - `<leader>uf` / `<leader>uF` Toggle format-on-save (global / buffer)
-- `<leader>cp` Toggle markdown preview in browser (markdown filetype)
 - `g;` / `g,` Jump to prev / next edit position
 - `<leader>fp` Browse projects
 - `<leader>fR` Browse recent files (project)
